@@ -6,7 +6,7 @@ window.BRIEF_CONFIG = {
   // 1. Formspree (obligatorio). Crea un formulario en https://formspree.io,
   //    copia el ID que aparece en la URL del endpoint (https://formspree.io/f/XXXXXXXX)
   //    y pégalo aquí. Cada brief enviado llega al correo de la cuenta de Formspree.
-  formspreeId: '',
+  formspreeId: 'xbgovqjb',
 
   // 2. WhatsApp automático (opcional). Dos caminos, usa uno:
   //    a) CallMeBot: desde tu WhatsApp envía "I allow callmebot to send me messages"
