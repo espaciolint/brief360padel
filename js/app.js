@@ -274,6 +274,7 @@
         '<p class="eyebrow" data-e style="--d:1">Brief recibido</p>' +
         '<h1 id="done-h" tabindex="-1" data-e style="--d:2">Gracias' + (first ? ', ' + esc(first) : '') + '. Ya tenemos el punto de partida.</h1>' +
         '<p class="lead" data-e style="--d:3">Con estas respuestas arrancamos el diagnóstico y la dirección visual de 360 Pádel. Los contactaré pronto para revisar los siguientes pasos.</p>' +
+        '<div class="cta" data-e style="--d:4"><button type="button" class="btn" data-act="pdfwa">Enviar PDF por WhatsApp' + ARR + '</button></div>' +
         '<div class="contact-l" data-e style="--d:4">' +
           (ct.correo ? '<a class="link" href="mailto:' + esc(ct.correo) + '">' + esc(ct.correo) + '</a>' : '') +
           (wa ? '<a class="link" href="' + wa + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>' : '') +
@@ -567,6 +568,7 @@
     return Object.keys(d).filter((k) => k !== '_subject').map((k) => k + '\n' + d[k]).join('\n\n');
   }
 
+  let lastData = null;
   function notifyExtras(data) {
     const w = C.whatsapp || {};
     if (w.callmebotApiKey && w.phone) {
@@ -620,8 +622,10 @@
         throw new Error(m);
       }
       notifyExtras(data);
+      lastData = data;
       try { localStorage.removeItem(KEY); } catch (e) { /* nada */ }
       render(S_DONE, 1);
+      if (window.BriefPDF) window.BriefPDF.prepare(lastData).catch(() => {});
     } catch (e) {
       btn.disabled = false;
       btn.innerHTML = label;
@@ -665,6 +669,9 @@
       render(s, s > S.step ? 1 : -1);
     }
     else if (act === 'edit') { S.fromReview = true; render(+t.dataset.s, -1); }
+    else if (act === 'pdfwa') {
+      if (window.BriefPDF && lastData) window.BriefPDF.share(t, lastData);
+    }
     else if (act === 'copy') {
       const txt = summaryText();
       const ok = () => { t.textContent = 'Copiadas ✓'; announce('Respuestas copiadas'); };
